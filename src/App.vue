@@ -1,7 +1,11 @@
 <script setup>
-import { RouterView } from 'vue-router'
+import { computed } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
 import AppNavbar from '@/components/AppNavbar.vue'
 import AppFooter from '@/components/AppFooter.vue'
+
+const route = useRoute()
+const isFullPageMap = computed(() => route.name === 'peta')
 </script>
 
 <template>
@@ -10,6 +14,6 @@ import AppFooter from '@/components/AppFooter.vue'
     <main class="app-main">
       <RouterView />
     </main>
-    <AppFooter />
+    <AppFooter v-if="!isFullPageMap" />
   </div>
 </template>
